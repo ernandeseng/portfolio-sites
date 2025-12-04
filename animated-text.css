@@ -1,0 +1,66 @@
+/* ============================================
+   ANIMATED TEXT EFFECT
+   Letters stagger animation + Expanding underline
+   ============================================ */
+
+/* Container para o texto animado */
+.animated-text-wrapper {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    padding-bottom: 10px;
+    /* Espaço para o underline */
+}
+
+/* Estilo base para cada letra */
+.animated-char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Spring effect */
+    white-space: pre;
+    /* Preserva espaços */
+    will-change: opacity, transform;
+}
+
+/* Estado visível da letra */
+.animated-char.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Highlight container modificado para animação */
+.highlight-animated {
+    position: relative;
+    display: inline-block;
+    color: var(--primary-color);
+}
+
+/* Underline animado */
+.highlight-animated::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    width: 0%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-pink));
+    border-radius: 4px;
+    transform: translateX(-50%);
+    transition: width 0.8s ease-out;
+    opacity: 0;
+}
+
+/* Estado visível do underline */
+.highlight-animated.visible::after {
+    width: 100%;
+    opacity: 1;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .highlight-animated::after {
+        height: 3px;
+    }
+}

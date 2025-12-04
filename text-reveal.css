@@ -1,0 +1,143 @@
+/* ============================================
+   TEXT REVEAL EFFECT - SCROLL ANIMATION
+   Words reveal with color as you scroll
+   ============================================ */
+
+.text-reveal-section {
+    min-height: 150vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-xl) 0;
+}
+
+.text-reveal-container {
+    position: sticky;
+    top: 20%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+.text-reveal-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    margin: 0;
+}
+
+.text-reveal-word {
+    display: inline-block;
+    margin: 0 0.3rem;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+/* Base state - low opacity */
+.text-reveal-word {
+    color: var(--text-muted);
+    opacity: 0.3;
+}
+
+/* Revealed state - full color and opacity */
+.text-reveal-word.revealed {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 1;
+    transform: scale(1.02);
+}
+
+/* Glow effect when revealed */
+.text-reveal-word.revealed {
+    filter: drop-shadow(0 0 20px rgba(0, 217, 255, 0.3));
+}
+
+/* Highlight span within text */
+.text-reveal-title .highlight {
+    position: relative;
+    display: inline-block;
+}
+
+.text-reveal-title .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background: linear-gradient(90deg, rgba(0, 217, 255, 0.3), rgba(124, 58, 237, 0.3));
+    z-index: -1;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.text-reveal-title .highlight.revealed::after {
+    opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .text-reveal-title {
+        font-size: 2.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .text-reveal-section {
+        min-height: 120vh;
+    }
+
+    .text-reveal-container {
+        top: 15%;
+    }
+
+    .text-reveal-title {
+        font-size: 2rem;
+    }
+
+    .text-reveal-word {
+        margin: 0 0.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .text-reveal-title {
+        font-size: 1.6rem;
+    }
+
+    .text-reveal-word {
+        margin: 0 0.15rem;
+    }
+}
+
+/* Performance optimization */
+.text-reveal-word {
+    will-change: opacity, transform;
+}
+
+/* Alternative: Blur reveal effect */
+.text-reveal-word.blur-mode {
+    filter: blur(8px);
+    opacity: 0.2;
+}
+
+.text-reveal-word.blur-mode.revealed {
+    filter: blur(0);
+    opacity: 1;
+}
+
+/* Alternative: Slide reveal effect */
+.text-reveal-word.slide-mode {
+    transform: translateY(20px);
+    opacity: 0.2;
+}
+
+.text-reveal-word.slide-mode.revealed {
+    transform: translateY(0);
+    opacity: 1;
+}
